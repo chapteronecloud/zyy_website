@@ -42,7 +42,7 @@ export const CONTENT: DataStore = {
 Handled deep cleaning, preprocessing, and cross-frequency alignment of raw financial data and backtested around 30 factors; once added to the model, they improved after-fee long-side hedged returns by about 5% and reduced turnover by 19%. Also explored using fundamental states to condition price-volume factors (gating and conditional sorting), extending how fundamental data is used.
 
 **Skill-Based Automation & High-Frequency Factor Replication:**
-Developed a Skill that automates the workflow from research report interpretation to factor code. Replicated and independently refined 30+ minute-level price-volume factors based on market microstructure and economic rationale; core factors achieved a validation-period Rank IC of 0.035–0.057 and annualised long-side excess returns of 10%–14%, with average daily turnover reduced to about 12% by lowering signal frequency. Rebuilt ineffective factors by redesigning their construction, for example raising one factor's annualised long-side excess return from -0.3% to 11.4%.
+Developed a Skill that automates the workflow from research report interpretation to factor code. Replicated and independently refined 30+ minute-level price-volume factors based on market microstructure and economic rationale; core factors achieved a validation-period Rank IC of 0.035–0.057 and annualised long-side excess returns of 10%–14%, with average daily turnover reduced to about 12% by converting signals to a lower frequency. Rebuilt ineffective factors by redesigning their construction, for example raising one factor's annualised long-side excess return from -0.3% to 11.4%.
 
 **Active Order Flow Reconstruction from L2 Tick Data:**
 Reconstructed active buy and sell orders by order ID from tick-by-tick trade and order data; adaptively classified them as extra-large, large, medium, or small using each stock's order-value quantiles over the past 20 days; generated 8 types of daily and minute-level money flow data as inputs for subsequent factor construction.`
@@ -52,17 +52,18 @@ Reconstructed active buy and sell orders by order ID from tick-by-tick trade and
         role: "Quantitative Modeling Intern",
         period: "Nov 2025 – Mar 2026",
         summary: [
-          "Developing PyTorch time-series deep learning models.",
-          "Implementing Listwise Ranking Loss & WPCC."
+          "Developed a Patch-based MLP stock selection model; post-ensemble with the benchmark, strategy returns rose 4.3% and IC improved by 2%+.",
+          "Built a multi-task learning framework integrating market-level signals, achieving a 1.67% relative return boost.",
+          "Mined high-frequency factors end to end with an LSTM-GAT model, contributing ~3% in incremental Alpha."
         ],
-        fullDetails: `**Time Series Deep Learning & PyTorch Framework:**
-Developed a PyTorch-based time series deep learning model with temporal attention and feature interaction layers to capture nonlinear multi-factor dynamics for return prediction and stock selection.
+        fullDetails: `**Deep Time-Series Stock Selection & Architecture Optimization:**
+Developed a Patch-based MLP architecture using A-share panel data (3,000+ features) to capture long-short term dependencies. Optimized feature structures and factor selection; post-ensemble with the benchmark, strategy returns rose 4.3% and IC improved by 2%+.
 
-**Optimisation Methods:**
-Enhanced ranking accuracy by implementing Listwise Ranking Loss and Weighted Pearson Correlation Coefficient (WPCC) loss, replacing traditional MSE loss to better address stock re-ranking challenges.
+**Multi-Task Learning (MTL) Framework:**
+Built a Hard Parameter Sharing MTL model to integrate market-level signals with stock predictions. Mitigated gradient conflicts between primary and auxiliary tasks, achieving a 1.67% relative return boost.
 
-**Backtesting & Performance Evaluation:**
-Designed an integrated backtesting framework using excess returns and information coefficient metrics to align model evaluation with business objectives, ensuring robust and practical performance.`
+**End-to-End High-Frequency Factor Mining:**
+Fused minute-level and daily data using a PyTorch-based LSTM-GAT model. Captured multi-scale temporal features and cross-sectional correlations, contributing ~3% in incremental Alpha.`
       },
       {
         company: "Lianhai Capital Asset Management",
@@ -279,17 +280,18 @@ Processed large-scale flight data and designed multi-dimensional features for re
         role: "量化建模实习生",
         period: "2025年11月 – 2026年3月",
         summary: [
-          "开发基于PyTorch的时间序列深度学习模型。",
-          "实施Listwise Ranking Loss和WPCC优化排序。"
+          "开发基于 Patch-based MLP 的深度时序选股模型，与实盘 Benchmark 融合后策略收益率相对提升超4.3%，IC 提升超2%。",
+          "构建多任务学习框架融入市场信息，收益率相对提升1.67%。",
+          "构建 LSTM-GAT 端到端高频因子挖掘模型，新增 Alpha 增量收益贡献3%左右。"
         ],
-        fullDetails: `**时间序列深度学习与 PyTorch 框架：**
-开发了一个基于 PyTorch 的时间序列深度学习模型，利用时序注意力和特征交互层来捕捉收益预测和选股中的非线性多因子动态。
+        fullDetails: `**深度时序选股模型开发与架构优化：**
+基于 A 股全市场面板数据（覆盖约 3000 个高维特征），设计并融合了基于 Patch-based MLP 的架构，旨在解决长短期依赖问题。后续通过改良特征输入结构，并实施特定模型导向的因子筛选，该模型与实盘模型 Benchmark 进行 Ensemble 后，策略收益率相对提升超 4.3%，IC 提升超 2%。
 
-**优化方法：**
-通过实施 Listwise Ranking Loss 和加权皮尔逊相关系数 (WPCC) 损失函数，取代传统的 MSE 损失，从而更好地解决股票重新排序的挑战，提高了排序准确性。
+**基于多任务学习的市场信息融入：**
+针对单一“个股预测”任务难以捕捉整体市场风格，构建硬参数共享的多任务学习框架，引入真实市场指数预测作为辅助任务，利用梯度优化算法缓解了主辅任务间的梯度冲突，收益率相对提升了 1.67%。
 
-**回测与绩效评估：**
-设计了一个综合回测框架，使用超额收益和信息系数 (IC) 指标将模型评估与业务目标对齐，确保稳健且实用的表现。`
+**端到端高频数据时序因子挖掘模型：**
+创新性地融合分钟频量价与日频数据，捕捉多时间尺度的时序特征，利用 PyTorch 构建 LSTM-GAT 模型，同时捕捉日内高频时序波动与截面关联特征，提供了新增的 Alpha 增量收益贡献 3% 左右。`
       },
       {
         company: "北京星鹏联海私募基金管理有限公司",
