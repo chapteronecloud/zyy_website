@@ -34,39 +34,40 @@ export const CONTENT: DataStore = {
         role: "Quantitative Research Intern",
         period: "Apr 2026 – Jul 2026",
         summary: [
-          "Developed fundamental factors end to end, improving portfolio returns by over 4% and reducing turnover by 19.3%.",
-          "Built an automated factor research Agent workflow.",
-          "Replicated and refined 30+ minute-level price-volume factors, achieving an average single-factor IC above 0.05."
+          "Developed ~30 fundamental factors end to end, lifting after-fee long-side hedged returns by ~5% and cutting turnover by 19%.",
+          "Automated the research-report-to-factor-code workflow with a custom Skill; replicated and refined 30+ minute-level price-volume factors (core factors: Rank IC 0.035–0.057).",
+          "Reconstructed active buy/sell orders from L2 tick data to produce 8 types of daily and minute-level money flow data."
         ],
-        fullDetails: `**Full-Cycle Fundamental Factor Development:**
-Responsible for deep cleaning, preprocessing, and cross-frequency alignment of raw financial data; conducted single-factor backtesting and multi-factor portfolio construction, improving portfolio returns by over 4% and reducing turnover by 19.3% relative to the baseline strategy.
+        fullDetails: `**Fundamental Factor Development & Price-Volume Integration:**
+Handled deep cleaning, preprocessing, and cross-frequency alignment of raw financial data and backtested around 30 factors; once added to the model, they improved after-fee long-side hedged returns by about 5% and reduced turnover by 19%. Also explored using fundamental states to condition price-volume factors (gating and conditional sorting), extending how fundamental data is used.
 
-**Factor Research Agent Development:**
-Independently designed and developed a factor research Agent, building an automated workflow covering research report interpretation, factor construction, data processing, and backtesting evaluation.
+**Skill-Based Automation & High-Frequency Factor Replication:**
+Developed a Skill that automates the workflow from research report interpretation to factor code. Replicated and independently refined 30+ minute-level price-volume factors based on market microstructure and economic rationale; core factors achieved a validation-period Rank IC of 0.035–0.057 and annualised long-side excess returns of 10%–14%, with average daily turnover reduced to about 12% by converting signals to a lower frequency. Rebuilt ineffective factors by redesigning their construction, for example raising one factor's annualised long-side excess return from -0.3% to 11.4%.
 
-**Minute-Level Price-Volume Factor Research:**
-Replicated and independently refined 30+ minute-level price-volume factors based on market microstructure and economic rationale, achieving an average single-factor IC above 0.05 and enhancing factor robustness, interpretability, and practical applicability.`
+**Active Order Flow Reconstruction from L2 Tick Data:**
+Reconstructed active buy and sell orders by order ID from tick-by-tick trade and order data; adaptively classified them as extra-large, large, medium, or small using each stock's order-value quantiles over the past 20 days; generated 8 types of daily and minute-level money flow data as inputs for subsequent factor construction.`
       },
       {
         company: "Shanghai Redwall Taihe Fund Management",
         role: "Quantitative Modeling Intern",
         period: "Nov 2025 – Mar 2026",
         summary: [
-          "Developing PyTorch time-series deep learning models.",
-          "Implementing Listwise Ranking Loss & WPCC."
+          "Developed a Patch-based MLP stock selection model; post-ensemble with the benchmark, strategy returns rose by over 4.3% in relative terms and IC improved by over 2%.",
+          "Built a multi-task learning framework integrating market-level signals, achieving a 1.67% relative return boost.",
+          "Mined high-frequency factors end to end with an LSTM-GAT model, contributing ~3% in incremental Alpha."
         ],
-        fullDetails: `**Time Series Deep Learning & PyTorch Framework:**
-Developed a PyTorch-based time series deep learning model with temporal attention and feature interaction layers to capture nonlinear multi-factor dynamics for return prediction and stock selection.
+        fullDetails: `**Deep Time-Series Stock Selection & Architecture Optimization:**
+Developed a Patch-based MLP architecture using A-share panel data (3,000+ features) to capture long-short term dependencies. Optimized feature structures and factor selection; post-ensemble with the benchmark, strategy returns rose by over 4.3% in relative terms and IC improved by over 2%.
 
-**Optimisation Methods:**
-Enhanced ranking accuracy by implementing Listwise Ranking Loss and Weighted Pearson Correlation Coefficient (WPCC) loss, replacing traditional MSE loss to better address stock re-ranking challenges.
+**Multi-Task Learning (MTL) Framework:**
+Built a Hard Parameter Sharing MTL model to integrate market-level signals with stock predictions. Mitigated gradient conflicts between primary and auxiliary tasks, achieving a 1.67% relative return boost.
 
-**Backtesting & Performance Evaluation:**
-Designed an integrated backtesting framework using excess returns and information coefficient metrics to align model evaluation with business objectives, ensuring robust and practical performance.`
+**End-to-End High-Frequency Factor Mining:**
+Fused minute-level and daily data using a PyTorch-based LSTM-GAT model. Captured multi-scale temporal features and cross-sectional correlations, contributing ~3% in incremental Alpha.`
       },
       {
         company: "Lianhai Capital Asset Management",
-        role: "Macro Hedge Strategy Intern",
+        role: "Macro Quantitative Strategy Intern",
         period: "Feb 2025 – Jun 2025",
         summary: [
           "Built Treasury Yield Forecasting Model with 20+ macro factors.",
@@ -144,8 +145,15 @@ Processed large-scale flight data and designed multi-dimensional features for re
     ],
     projects: [
       {
-        title: "UBS Financial Elite Challenge",
-        role: "Team Leader",
+        title: "Multi-Agent Automated Factor Mining System (Auto Research)",
+        role: "Independent Project",
+        period: "Sep 2026 – Present",
+        description: "Built an unattended dual-loop research system inspired by Karpathy's autoresearch: the inner loop iterates on factors and validates their logic, while the outer loop supervises the inner one. Separate agents handle hypothesis generation, code implementation, code review, and evaluation, with safeguards against overfitting. Every candidate factor starts from a written economic hypothesis and must pass checks on cross-sectional distribution, outliers, coverage, and code-logic consistency before formal evaluation. Humans set research themes, benchmarks, and admission rules and review suspicious factors; the scorer and out-of-sample data are fully locked away from the agents.",
+        tags: ["Multi-Agent", "LLM", "Factor Mining"]
+      },
+      {
+        title: "UBS Finance Challenge – China Crystal Ball Track",
+        role: "Team Leader · National Top 6 Finalist",
         period: "May 2024 – Jun 2024",
         description: "Engineered an LLM-Agent Collaboration System (GPT-4o + RAG) to automate daily market analysis reports. Built a proprietary A-share macro integrated data corpus and applied FinBERT for sentiment analysis.",
         tags: ["LLM", "Python", "RAG", "FinBERT"]
@@ -254,35 +262,36 @@ Processed large-scale flight data and designed multi-dimensional features for re
         role: "量化研究实习生",
         period: "2026年4月 – 2026年7月",
         summary: [
-          "全流程开发基本面因子，组合收益提升超过4%，换手率下降19.3%。",
-          "独立开发自动化因子研究 Agent 工作流。",
-          "复现并优化30余个分钟级量价因子，平均单因子 IC 超过0.05。"
+          "全流程开发约30个基本面因子，入模后费后多头对冲收益提升约5%，换手降低19%。",
+          "开发 Skill 自动化“研报解读→因子代码”流程，复现并优化30+个分钟级量价因子，核心因子 Rank IC 0.035~0.057。",
+          "基于 L2 逐笔数据重构主动大小单，生成8类日频及分钟级资金流数据。"
         ],
-        fullDetails: `**基本面因子全流程开发：**
-负责原始财务数据的深度清洗、预处理与跨频率对齐，开展单因子回测和多因子组合构建；相较基准策略，组合收益提升超过 4%，换手率下降 19.3%。
+        fullDetails: `**基本面因子全流程开发与量价融合：**
+负责原始金融数据的深度清洗、预处理及跨频率对齐，完成约 30 个因子的回测，入模后费后多头对冲收益提升约 5%、换手降低 19%；并探索用基本面状态调节量价因子（门控、条件排序），扩展基本面数据的使用方式。
 
-**因子研究 Agent 开发：**
-独立设计并开发因子研究 Agent，搭建覆盖研报解读、因子构建、数据处理和回测评估的自动化工作流。
+**Skill 自动化与高频因子复现扩展：**
+开发 Skill 自动化“研报解读→因子代码”流程，基于市场微观结构与经济逻辑，复现并独立优化 30+ 个分钟级量价因子，核心因子验证段 Rank IC 0.035~0.057、多头年化超额 10%~14%，通过低频化方式降低日均换手至约 12%；通过改造因子构造流程，将无效因子重构，如某因子多头年化超额由 -0.3% 提升至 11.4%。
 
-**分钟级量价因子研究：**
-基于市场微观结构与经济学逻辑，复现并独立改进 30 余个分钟级量价因子，平均单因子 IC 超过 0.05，提升了因子的稳健性、可解释性与实用性。`
+**L2 逐笔数据重构主动大小单：**
+基于逐笔成交与逐笔委托按订单号还原主动买卖订单，以个股过去 20 日订单金额分位数自适应划分超大/大/中/小单，生成 8 类日频及分钟级资金流数据，为后续构造因子提供字段。`
       },
       {
         company: "上海红墙泰和基金管理有限公司",
         role: "量化建模实习生",
         period: "2025年11月 – 2026年3月",
         summary: [
-          "开发基于PyTorch的时间序列深度学习模型。",
-          "实施Listwise Ranking Loss和WPCC优化排序。"
+          "开发基于 Patch-based MLP 的深度时序选股模型，与实盘 Benchmark 融合后策略收益率相对提升超4.3%，IC 提升超2%。",
+          "构建多任务学习框架融入市场信息，收益率相对提升1.67%。",
+          "构建 LSTM-GAT 端到端高频因子挖掘模型，新增 Alpha 增量收益贡献3%左右。"
         ],
-        fullDetails: `**时间序列深度学习与 PyTorch 框架：**
-开发了一个基于 PyTorch 的时间序列深度学习模型，利用时序注意力和特征交互层来捕捉收益预测和选股中的非线性多因子动态。
+        fullDetails: `**深度时序选股模型开发与架构优化：**
+基于 A 股全市场面板数据（覆盖约 3000 个高维特征），设计并融合了基于 Patch-based MLP 的架构，旨在解决长短期依赖问题。后续通过改良特征输入结构，并实施特定模型导向的因子筛选，该模型与实盘模型 Benchmark 进行 Ensemble 后，策略收益率相对提升超 4.3%，IC 提升超 2%。
 
-**优化方法：**
-通过实施 Listwise Ranking Loss 和加权皮尔逊相关系数 (WPCC) 损失函数，取代传统的 MSE 损失，从而更好地解决股票重新排序的挑战，提高了排序准确性。
+**基于多任务学习的市场信息融入：**
+针对单一“个股预测”任务难以捕捉整体市场风格，构建硬参数共享的多任务学习框架，引入真实市场指数预测作为辅助任务，利用梯度优化算法缓解了主辅任务间的梯度冲突，收益率相对提升了 1.67%。
 
-**回测与绩效评估：**
-设计了一个综合回测框架，使用超额收益和信息系数 (IC) 指标将模型评估与业务目标对齐，确保稳健且实用的表现。`
+**端到端高频数据时序因子挖掘模型：**
+创新性地融合分钟频量价与日频数据，捕捉多时间尺度的时序特征，利用 PyTorch 构建 LSTM-GAT 模型，同时捕捉日内高频时序波动与截面关联特征，提供了新增的 Alpha 增量收益贡献 3% 左右。`
       },
       {
         company: "北京星鹏联海私募基金管理有限公司",
@@ -337,8 +346,15 @@ Processed large-scale flight data and designed multi-dimensional features for re
     ],
     projects: [
       {
+        title: "基于多Agent的因子自动挖掘系统 (Auto Research)",
+        role: "独立开发",
+        period: "2026年9月 – 至今",
+        description: "借鉴 Karpathy autoresearch 搭建无人值守的双层循环：内循环迭代因子并验证逻辑，外循环监督内循环；拆分假设生成、代码实现、Code Review 与评估 Agent，并设置防过拟合机制。每个候选因子先写经济假设再编码，逐一检查截面分布、极值、覆盖率及代码与逻辑的一致性，通过后才进入正式评估。人工负责划定研究主题与基准、制定入库规则并复核可疑因子，评分器与样本外数据对 Agent 完全锁死。",
+        tags: ["多Agent", "大语言模型", "因子挖掘"]
+      },
+      {
         title: "瑞银金融精英挑战赛 (UBS)",
-        role: "队长",
+        role: "队长 · AIGC全国 TOP6",
         period: "2024年5月 – 2024年6月",
         description: "设计LLM-Agent协同系统（GPT-4o + RAG）自动生成每日市场分析报告。构建A股宏观综合数据库，应用FinBERT进行非结构化文本的情绪量化分析。",
         tags: ["大语言模型", "Python", "RAG", "FinBERT"]
