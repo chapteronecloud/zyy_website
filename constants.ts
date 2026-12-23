@@ -52,12 +52,12 @@ Reconstructed active buy and sell orders by order ID from tick-by-tick trade and
         role: "Quantitative Modeling Intern",
         period: "Nov 2025 – Mar 2026",
         summary: [
-          "Developed a Patch-based MLP stock selection model; post-ensemble with the benchmark, strategy returns rose 4.3% and IC improved by 2%+.",
+          "Developed a Patch-based MLP stock selection model; post-ensemble with the benchmark, strategy returns rose by over 4.3% in relative terms and IC improved by over 2%.",
           "Built a multi-task learning framework integrating market-level signals, achieving a 1.67% relative return boost.",
           "Mined high-frequency factors end to end with an LSTM-GAT model, contributing ~3% in incremental Alpha."
         ],
         fullDetails: `**Deep Time-Series Stock Selection & Architecture Optimization:**
-Developed a Patch-based MLP architecture using A-share panel data (3,000+ features) to capture long-short term dependencies. Optimized feature structures and factor selection; post-ensemble with the benchmark, strategy returns rose 4.3% and IC improved by 2%+.
+Developed a Patch-based MLP architecture using A-share panel data (3,000+ features) to capture long-short term dependencies. Optimized feature structures and factor selection; post-ensemble with the benchmark, strategy returns rose by over 4.3% in relative terms and IC improved by over 2%.
 
 **Multi-Task Learning (MTL) Framework:**
 Built a Hard Parameter Sharing MTL model to integrate market-level signals with stock predictions. Mitigated gradient conflicts between primary and auxiliary tasks, achieving a 1.67% relative return boost.
