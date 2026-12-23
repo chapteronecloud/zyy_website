@@ -34,18 +34,18 @@ export const CONTENT: DataStore = {
         role: "Quantitative Research Intern",
         period: "Apr 2026 – Jul 2026",
         summary: [
-          "Developed fundamental factors end to end, improving portfolio returns by over 4% and reducing turnover by 19.3%.",
-          "Built an automated factor research Agent workflow.",
-          "Replicated and refined 30+ minute-level price-volume factors, achieving an average single-factor IC above 0.05."
+          "Developed ~30 fundamental factors end to end, lifting after-fee long-side hedged returns by ~5% and cutting turnover by 19%.",
+          "Automated the research-report-to-factor-code workflow with a custom Skill; replicated and refined 30+ minute-level price-volume factors (core factors: Rank IC 0.035–0.057).",
+          "Reconstructed active buy/sell orders from L2 tick data to produce 8 types of daily and minute-level money flow data."
         ],
-        fullDetails: `**Full-Cycle Fundamental Factor Development:**
-Responsible for deep cleaning, preprocessing, and cross-frequency alignment of raw financial data; conducted single-factor backtesting and multi-factor portfolio construction, improving portfolio returns by over 4% and reducing turnover by 19.3% relative to the baseline strategy.
+        fullDetails: `**Fundamental Factor Development & Price-Volume Integration:**
+Handled deep cleaning, preprocessing, and cross-frequency alignment of raw financial data and backtested around 30 factors; once added to the model, they improved after-fee long-side hedged returns by about 5% and reduced turnover by 19%. Also explored using fundamental states to condition price-volume factors (gating and conditional sorting), extending how fundamental data is used.
 
-**Factor Research Agent Development:**
-Independently designed and developed a factor research Agent, building an automated workflow covering research report interpretation, factor construction, data processing, and backtesting evaluation.
+**Skill-Based Automation & High-Frequency Factor Replication:**
+Developed a Skill that automates the workflow from research report interpretation to factor code. Replicated and independently refined 30+ minute-level price-volume factors based on market microstructure and economic rationale; core factors achieved a validation-period Rank IC of 0.035–0.057 and annualised long-side excess returns of 10%–14%, with average daily turnover reduced to about 12% by lowering signal frequency. Rebuilt ineffective factors by redesigning their construction, for example raising one factor's annualised long-side excess return from -0.3% to 11.4%.
 
-**Minute-Level Price-Volume Factor Research:**
-Replicated and independently refined 30+ minute-level price-volume factors based on market microstructure and economic rationale, achieving an average single-factor IC above 0.05 and enhancing factor robustness, interpretability, and practical applicability.`
+**Active Order Flow Reconstruction from L2 Tick Data:**
+Reconstructed active buy and sell orders by order ID from tick-by-tick trade and order data; adaptively classified them as extra-large, large, medium, or small using each stock's order-value quantiles over the past 20 days; generated 8 types of daily and minute-level money flow data as inputs for subsequent factor construction.`
       },
       {
         company: "Shanghai Redwall Taihe Fund Management",
@@ -143,6 +143,13 @@ Processed large-scale flight data and designed multi-dimensional features for re
       }
     ],
     projects: [
+      {
+        title: "Auto Research: Multi-Agent Automated Factor Mining System",
+        role: "Independent Developer",
+        period: "Sep 2026 – Present",
+        description: "Built an unattended dual-loop research system inspired by Karpathy's autoresearch: the inner loop iterates on factors and validates their logic, while the outer loop supervises the inner one. Separate agents handle hypothesis generation, code implementation, code review, and evaluation, with safeguards against overfitting. Every candidate factor starts from a written economic hypothesis and must pass checks on cross-sectional distribution, outliers, coverage, and code-logic consistency before formal evaluation. Humans set research themes, benchmarks, and admission rules and review suspicious factors; the scorer and out-of-sample data are fully locked away from the agents.",
+        tags: ["Multi-Agent", "LLM", "Factor Mining"]
+      },
       {
         title: "UBS Financial Elite Challenge",
         role: "Team Leader",
@@ -254,18 +261,18 @@ Processed large-scale flight data and designed multi-dimensional features for re
         role: "量化研究实习生",
         period: "2026年4月 – 2026年7月",
         summary: [
-          "全流程开发基本面因子，组合收益提升超过4%，换手率下降19.3%。",
-          "独立开发自动化因子研究 Agent 工作流。",
-          "复现并优化30余个分钟级量价因子，平均单因子 IC 超过0.05。"
+          "全流程开发约30个基本面因子，入模后费后多头对冲收益提升约5%，换手降低19%。",
+          "开发 Skill 自动化“研报解读→因子代码”流程，复现并优化30+个分钟级量价因子，核心因子 Rank IC 0.035~0.057。",
+          "基于 L2 逐笔数据重构主动大小单，生成8类日频及分钟级资金流数据。"
         ],
-        fullDetails: `**基本面因子全流程开发：**
-负责原始财务数据的深度清洗、预处理与跨频率对齐，开展单因子回测和多因子组合构建；相较基准策略，组合收益提升超过 4%，换手率下降 19.3%。
+        fullDetails: `**基本面因子全流程开发与量价融合：**
+负责原始金融数据的深度清洗、预处理及跨频率对齐，完成约 30 个因子的回测，入模后费后多头对冲收益提升约 5%、换手降低 19%；并探索用基本面状态调节量价因子（门控、条件排序），扩展基本面数据的使用方式。
 
-**因子研究 Agent 开发：**
-独立设计并开发因子研究 Agent，搭建覆盖研报解读、因子构建、数据处理和回测评估的自动化工作流。
+**Skill 自动化与高频因子复现扩展：**
+开发 Skill 自动化“研报解读→因子代码”流程，基于市场微观结构与经济逻辑，复现并独立优化 30+ 个分钟级量价因子，核心因子验证段 Rank IC 0.035~0.057、多头年化超额 10%~14%，通过低频化方式降低日均换手至约 12%；通过改造因子构造流程，将无效因子重构，如某因子多头年化超额由 -0.3% 提升至 11.4%。
 
-**分钟级量价因子研究：**
-基于市场微观结构与经济学逻辑，复现并独立改进 30 余个分钟级量价因子，平均单因子 IC 超过 0.05，提升了因子的稳健性、可解释性与实用性。`
+**L2 逐笔数据重构主动大小单：**
+基于逐笔成交与逐笔委托按订单号还原主动买卖订单，以个股过去 20 日订单金额分位数自适应划分超大/大/中/小单，生成 8 类日频及分钟级资金流数据，为后续构造因子提供字段。`
       },
       {
         company: "上海红墙泰和基金管理有限公司",
@@ -336,6 +343,13 @@ Processed large-scale flight data and designed multi-dimensional features for re
       }
     ],
     projects: [
+      {
+        title: "基于多Agent的因子自动挖掘系统 (Auto Research)",
+        role: "独立开发",
+        period: "2026年9月 – 至今",
+        description: "借鉴 Karpathy autoresearch 搭建无人值守的双层循环：内循环迭代因子并验证逻辑，外循环监督内循环；拆分假设生成、代码实现、Code Review 与评估 Agent，并设置防过拟合机制。每个候选因子先写经济假设再编码，逐一检查截面分布、极值、覆盖率及代码与逻辑的一致性，通过后才进入正式评估。人工负责划定研究主题与基准、制定入库规则并复核可疑因子，评分器与样本外数据对 Agent 完全锁死。",
+        tags: ["多Agent", "大语言模型", "因子挖掘"]
+      },
       {
         title: "瑞银金融精英挑战赛 (UBS)",
         role: "队长",
