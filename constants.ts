@@ -66,7 +66,7 @@ Designed an integrated backtesting framework using excess returns and informatio
       },
       {
         company: "Lianhai Capital Asset Management",
-        role: "Macro Hedge Strategy Intern",
+        role: "Macro Quantitative Strategy Intern",
         period: "Feb 2025 – Jun 2025",
         summary: [
           "Built Treasury Yield Forecasting Model with 20+ macro factors.",
@@ -144,15 +144,15 @@ Processed large-scale flight data and designed multi-dimensional features for re
     ],
     projects: [
       {
-        title: "Auto Research: Multi-Agent Automated Factor Mining System",
-        role: "Independent Developer",
+        title: "Multi-Agent Automated Factor Mining System (Auto Research)",
+        role: "Independent Project",
         period: "Sep 2026 – Present",
         description: "Built an unattended dual-loop research system inspired by Karpathy's autoresearch: the inner loop iterates on factors and validates their logic, while the outer loop supervises the inner one. Separate agents handle hypothesis generation, code implementation, code review, and evaluation, with safeguards against overfitting. Every candidate factor starts from a written economic hypothesis and must pass checks on cross-sectional distribution, outliers, coverage, and code-logic consistency before formal evaluation. Humans set research themes, benchmarks, and admission rules and review suspicious factors; the scorer and out-of-sample data are fully locked away from the agents.",
         tags: ["Multi-Agent", "LLM", "Factor Mining"]
       },
       {
-        title: "UBS Financial Elite Challenge",
-        role: "Team Leader",
+        title: "UBS Finance Challenge – China Crystal Ball Track",
+        role: "Team Leader · National Top 6 Finalist",
         period: "May 2024 – Jun 2024",
         description: "Engineered an LLM-Agent Collaboration System (GPT-4o + RAG) to automate daily market analysis reports. Built a proprietary A-share macro integrated data corpus and applied FinBERT for sentiment analysis.",
         tags: ["LLM", "Python", "RAG", "FinBERT"]
@@ -352,7 +352,7 @@ Processed large-scale flight data and designed multi-dimensional features for re
       },
       {
         title: "瑞银金融精英挑战赛 (UBS)",
-        role: "队长",
+        role: "队长 · AIGC全国 TOP6",
         period: "2024年5月 – 2024年6月",
         description: "设计LLM-Agent协同系统（GPT-4o + RAG）自动生成每日市场分析报告。构建A股宏观综合数据库，应用FinBERT进行非结构化文本的情绪量化分析。",
         tags: ["大语言模型", "Python", "RAG", "FinBERT"]
